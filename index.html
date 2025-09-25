@@ -1,28 +1,317 @@
-
 <!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Greeting Card</title>
+    <title>Special Birthday Greeting Card | Celebrate in Style</title>
+
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Send a beautiful, personalized birthday greeting card with animations and special effects. Make someone's day extra special!">
+    <meta name="keywords" content="birthday card, greeting card, celebration, wishes, personalized card">
+    <meta name="author" content="Greeting Card Designer">
+
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="Special Birthday Greeting Card">
+    <meta property="og:description" content="Send beautiful birthday wishes with our interactive greeting card!">
+    <meta property="og:type" content="website">
+
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎉</text></svg>">
+
+    <!-- Stylesheet -->
     <link rel="stylesheet" href="styles.css">
   </head>
   <body>
-    <div id="greeting-card" class="card">
-      <h1>Happy Birthday!</h1>
-      <p class="message">Wishing you all the happiness and joy on your special day!</p>
-      <div class="card-links">
-        <a href="#send" class="send-link">Send Card</a>
-        <a href="#share" class="share-link">Share on Social Media</a>
+    <!-- Elegant Stars Container -->
+    <div id="stars-container" class="stars-container"></div>
+
+    <!-- Header -->
+    <header class="card-header">
+      <div class="celebration-type">
+        <span class="celebration-icon">🎊</span>
+        <h2>Birthday Celebration</h2>
+        <span class="celebration-icon">🎊</span>
       </div>
+    </header>
+
+    <!-- Main Card -->
+    <div id="greeting-card" class="card" role="main" aria-label="Birthday greeting card">
+      <!-- Decorative SVG Top Border -->
+      <svg class="card-decoration top" viewBox="0 0 400 50" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,25 Q100,0 200,25 T400,25" stroke="var(--accent-cherry)" stroke-width="2" fill="none" opacity="0.3"/>
+        <circle cx="50" cy="25" r="3" fill="var(--accent-cherry)" class="sparkle">
+          <animate attributeName="opacity" values="0;1;0" dur="2s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="200" cy="25" r="3" fill="var(--accent-cherry)" class="sparkle">
+          <animate attributeName="opacity" values="0;1;0" dur="2s" begin="0.5s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="350" cy="25" r="3" fill="var(--accent-cherry)" class="sparkle">
+          <animate attributeName="opacity" values="0;1;0" dur="2s" begin="1s" repeatCount="indefinite"/>
+        </circle>
+      </svg>
+
+      <!-- Card Content -->
+      <div class="card-inner">
+        <!-- Animated Balloons -->
+        <div class="balloons-container">
+          <div class="balloon balloon-1">🎈</div>
+          <div class="balloon balloon-2">🎈</div>
+          <div class="balloon balloon-3">🎈</div>
+        </div>
+
+        <!-- Main Title -->
+        <h1 class="animated-title">
+          <span class="title-word">Happy</span>
+          <span class="title-word">Birthday!</span>
+        </h1>
+
+        <!-- Recipient Name -->
+        <div class="recipient-section">
+          <p class="recipient-label">Celebrating</p>
+          <h3 class="recipient-name" contenteditable="true" aria-label="Click to edit recipient name">
+            [Your Name Here]
+          </h3>
+        </div>
+
+        <!-- Elegant Candle -->
+        <div class="candle-container">
+          <svg class="elegant-candle" viewBox="0 0 100 150" xmlns="http://www.w3.org/2000/svg">
+            <!-- Candle Body -->
+            <defs>
+              <linearGradient id="candleGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" style="stop-color:#f0f0f0;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#e0e0e0;stop-opacity:1" />
+              </linearGradient>
+              <radialGradient id="flameGradient">
+                <stop offset="0%" style="stop-color:#fff;stop-opacity:1" />
+                <stop offset="40%" style="stop-color:#ffd700;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#ff6347;stop-opacity:0.8" />
+              </radialGradient>
+            </defs>
+
+            <!-- Candle -->
+            <rect x="40" y="50" width="20" height="80" fill="url(#candleGradient)" rx="2"/>
+
+            <!-- Melted Wax -->
+            <ellipse cx="50" cy="55" rx="12" ry="3" fill="#f5f5f5" opacity="0.7"/>
+
+            <!-- Wick -->
+            <rect x="49" y="40" width="2" height="15" fill="#333"/>
+
+            <!-- Flame -->
+            <ellipse cx="50" cy="35" rx="8" ry="12" fill="url(#flameGradient)" opacity="0.9">
+              <animate attributeName="ry" values="12;14;12" dur="2s" repeatCount="indefinite"/>
+              <animate attributeName="opacity" values="0.9;1;0.9" dur="2s" repeatCount="indefinite"/>
+            </ellipse>
+
+            <!-- Inner Flame -->
+            <ellipse cx="50" cy="37" rx="3" ry="5" fill="#fff" opacity="0.8">
+              <animate attributeName="ry" values="5;6;5" dur="1.5s" repeatCount="indefinite"/>
+            </ellipse>
+          </svg>
+        </div>
+
+        <!-- Special Message -->
+        <div class="message-container">
+          <p class="message">Wishing you all the happiness and joy on your special day!</p>
+
+          <!-- Birthday Quote -->
+          <blockquote class="birthday-quote">
+            <p>"Count your life by smiles, not tears. Count your age by friends, not years."</p>
+            <cite>— John Lennon</cite>
+          </blockquote>
+        </div>
+
+        <!-- Personal Message Area -->
+        <div class="personal-message">
+          <label for="custom-message">Add a personal message:</label>
+          <textarea id="custom-message" placeholder="Write your heartfelt wishes here..." rows="3"></textarea>
+        </div>
+
+        <!-- From Section -->
+        <div class="from-section">
+          <p class="from-label">With love from,</p>
+          <p class="from-name" contenteditable="true">[Your Name]</p>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="card-links">
+          <button onclick="makeWish()" class="wish-btn" aria-label="Make a birthday wish">
+            ✨ Make a Wish
+          </button>
+          <a href="#send" class="send-link">
+            <span class="link-icon">📧</span>
+            Send Card
+          </a>
+          <a href="#share" class="share-link">
+            <span class="link-icon">📱</span>
+            Share
+          </a>
+        </div>
+
+        <!-- Age Milestone -->
+        <div class="milestone-badge">
+          <span class="milestone-number" contenteditable="true">21</span>
+          <span class="milestone-text">Years Young!</span>
+        </div>
+      </div>
+
+      <!-- Decorative SVG Bottom Border -->
+      <svg class="card-decoration bottom" viewBox="0 0 400 50" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,25 Q100,50 200,25 T400,25" stroke="var(--accent-cherry)" stroke-width="2" fill="none" opacity="0.3"/>
+      </svg>
     </div>
-    <section id="send">
-      <h2>Sending your card...</h2>
-      <p>Card successfully sent to your recipient!</p>
+
+    <!-- Send Section -->
+    <section id="send" aria-label="Send card section">
+      <div class="section-content">
+        <h2>
+          <span class="section-icon">📮</span>
+          Send Your Card
+        </h2>
+
+        <form class="send-form" onsubmit="handleSend(event)">
+          <div class="form-group">
+            <label for="recipient-email">Recipient's Email:</label>
+            <input type="email" id="recipient-email" placeholder="friend@example.com" required>
+          </div>
+
+          <div class="form-group">
+            <label for="sender-name">Your Name:</label>
+            <input type="text" id="sender-name" placeholder="Your name" required>
+          </div>
+
+          <button type="submit" class="submit-btn">
+            Send Birthday Wishes 🚀
+          </button>
+        </form>
+
+        <div class="success-message" id="send-success" style="display: none;">
+          <span class="success-icon">✅</span>
+          <p>Card successfully sent to your recipient!</p>
+        </div>
+      </div>
     </section>
-    <section id="share">
-      <h2>Sharing your card...</h2>
-      <p>Your card was shared on social media!</p>
+
+    <!-- Share Section -->
+    <section id="share" aria-label="Share card section">
+      <div class="section-content">
+        <h2>
+          <span class="section-icon">🌐</span>
+          Share Your Card
+        </h2>
+
+        <div class="share-options">
+          <button class="share-btn facebook" onclick="shareOn('facebook')">
+            <span>📘</span> Facebook
+          </button>
+          <button class="share-btn twitter" onclick="shareOn('twitter')">
+            <span>🐦</span> Twitter
+          </button>
+          <button class="share-btn whatsapp" onclick="shareOn('whatsapp')">
+            <span>💬</span> WhatsApp
+          </button>
+          <button class="share-btn copy-link" onclick="copyLink()">
+            <span>🔗</span> Copy Link
+          </button>
+        </div>
+
+        <div class="success-message" id="share-success" style="display: none;">
+          <span class="success-icon">🎊</span>
+          <p>Your card was shared on social media!</p>
+        </div>
+      </div>
     </section>
+
+    <!-- Footer -->
+    <footer class="card-footer">
+      <p>Made with <span class="heart">❤️</span> for special celebrations</p>
+      <div class="footer-links">
+        <a href="#" onclick="resetCard()">Create New Card</a>
+        <span>•</span>
+        <a href="#" onclick="printCard()">Print Card</a>
+        <span>•</span>
+        <a href="#" onclick="saveCard()">Save as Image</a>
+      </div>
+    </footer>
+
+    <!-- JavaScript for Interactions -->
+    <script>
+      // Elegant Stars Animation
+      function makeWish() {
+        const container = document.getElementById('stars-container');
+        container.innerHTML = '';
+
+        // Create subtle star particles
+        for (let i = 0; i < 20; i++) {
+          const star = document.createElement('div');
+          star.className = 'star-particle';
+          star.innerHTML = '✨';
+          star.style.left = (Math.random() * 100) + '%';
+          star.style.animationDelay = (Math.random() * 2) + 's';
+          star.style.fontSize = (Math.random() * 10 + 10) + 'px';
+          container.appendChild(star);
+        }
+
+        // Add wish message
+        const wishMessage = document.createElement('div');
+        wishMessage.className = 'wish-message';
+        wishMessage.textContent = 'Your wish has been sent to the stars...';
+        container.appendChild(wishMessage);
+
+        setTimeout(() => {
+          container.innerHTML = '';
+        }, 4000);
+      }
+
+      // Send Form Handler
+      function handleSend(event) {
+        event.preventDefault();
+        document.getElementById('send-success').style.display = 'block';
+        setTimeout(() => {
+          document.getElementById('send-success').style.display = 'none';
+          window.location.href = '#greeting-card';
+        }, 3000);
+      }
+
+      // Share Functions
+      function shareOn(platform) {
+        document.getElementById('share-success').style.display = 'block';
+        setTimeout(() => {
+          document.getElementById('share-success').style.display = 'none';
+        }, 3000);
+      }
+
+      function copyLink() {
+        navigator.clipboard.writeText(window.location.href);
+        alert('Link copied to clipboard!');
+      }
+
+      // Utility Functions
+      function resetCard() {
+        location.reload();
+      }
+
+      function printCard() {
+        window.print();
+      }
+
+      function saveCard() {
+        alert('Card saved as image! (Feature coming soon)');
+      }
+
+      // Auto-save editable content
+      document.querySelectorAll('[contenteditable="true"]').forEach(element => {
+        element.addEventListener('blur', function() {
+          localStorage.setItem(this.className, this.textContent);
+        });
+
+        // Load saved content
+        const saved = localStorage.getItem(element.className);
+        if (saved) {
+          element.textContent = saved;
+        }
+      });
+    </script>
   </body>
 </html>
